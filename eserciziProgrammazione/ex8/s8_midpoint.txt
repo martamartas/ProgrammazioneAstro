@@ -1,0 +1,36 @@
+il primo esercizio proposto nello sheet 8 risulta essere uno degli esercizi che il prof Murante 
+aveva dato nel corso delle sue lezioni.
+Il codice soluzione dell'esercizio, dunque, si trova nella cartella "ex6_exmurante",
+con il nome "midpoint.c".
+
+Di seguito rispondo alle domande più teoriche, anche se ad alcune di essere
+ho già risposto attraverso commenti nel codice che ho scritto.
+
+1. In che modo si sceglie il parametro h?
+Considerando che viene chiesto di stampare l'output ogni tg/5, 
+allora h deve essere tale che tg/5 sia un multiplo di h 
+(altrimenti non si sa quando stampare l'output!)
+
+2. Come cambia l'accuratezza della soluzione al variare di h, nel primo caso?
+Nel primo caso la parte destra dell'equazione è una costante,
+quindi al variare di h non ci sono cambiamenti nella soluzione
+
+3. Come varia il tempo di calcolo con h, nel primo caso?.
+Per integrare fino a 2tg servono N = 2tg/h passi, ognuno con lo stesso costo 
+(due valutazioni della funzione). 
+Il tempo è quindi proporzionale a 1/h: dimezzando h, il tempo raddoppia.
+
+4. Cosa cambia se a destra aggiungo "*t"? che impatto ha h adesso?
+Ciò implica che il tasso di formazione stellare non è più costante nel tempo,
+cresce con esso. La soluzione è diversa, non è una retta ma una parabola. 
+Il midpoint utilizzato rimane lo comunque lo stesso.
+Come nel caso precedente, al variare di h non c'è un diverso impatto sulla soluzione, ma
+solo sul tempo.
+
+5. Cosa cambia con le equazioni accoppiate?
+Si rende necessario utilizzare un altro midpoint, chiamato nel codice "midpointCoupledS". 
+In questo caso vi sono 2 variabili che cambiano, quindi vi sono due k1 ecc..
+Non è possibile fare solo k1=h*((fun)(x, y)), perchè vi sono due ((fun)(x,y)) diversi
+Stratagemma trovato: chiamare una funzione fun(x, y1, y2, &d1, &d2), che salvi in d1 e d2 
+rispettivamente ((fun)(x1,y1)) e ((fun)(x2,y2)). 
+Scrivere poi k1(y1) = h * d1 e k1(y2) = h * d2
